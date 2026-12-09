@@ -190,6 +190,16 @@ defmodule OpenApiSpex.DeprecatedCastTest do
       schema = %Schema{type: :string, minLength: 1}
       assert :ok = Schema.validate(schema, "BLIP", %{})
     end
+
+    test "Validate string length in unicode codepoints" do
+      # Exactly two characters, but one grapheme.
+      value = "🇵🏽"
+
+      assert {:error, _} = Schema.validate(%Schema{type: :string, maxLength: 1}, value, %{})
+      assert :ok = Schema.validate(%Schema{type: :string, maxLength: 2}, value, %{})
+      assert :ok = Schema.validate(%Schema{type: :string, minLength: 2}, value, %{})
+      assert {:error, _} = Schema.validate(%Schema{type: :string, minLength: 3}, value, %{})
+    end
   end
 
   describe "DateTime validation" do

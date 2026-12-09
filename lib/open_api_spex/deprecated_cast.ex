@@ -5,7 +5,7 @@ defmodule OpenApiSpex.DeprecatedCast do
   Please use `OpenApiSpex.Cast` instead.
   """
 
-  alias OpenApiSpex.{Discriminator, Reference, Schema}
+  alias OpenApiSpex.{Cast, Discriminator, Reference, Schema}
 
   def cast(%Schema{type: :boolean}, value, _schemas) when is_boolean(value), do: {:ok, value}
 
@@ -380,7 +380,7 @@ defmodule OpenApiSpex.DeprecatedCast do
   defp validate_max_length(%{maxLength: nil}, _val, _path), do: :ok
 
   defp validate_max_length(%{maxLength: n}, value, path) do
-    case String.length(value) <= n do
+    case Cast.Utils.char_count(value) <= n do
       true -> :ok
       _ -> {:error, "#{path}: String length is larger than maxLength: #{n}"}
     end
@@ -390,7 +390,7 @@ defmodule OpenApiSpex.DeprecatedCast do
   defp validate_min_length(%{minLength: nil}, _val, _path), do: :ok
 
   defp validate_min_length(%{minLength: n}, value, path) do
-    case String.length(value) >= n do
+    case Cast.Utils.char_count(value) >= n do
       true -> :ok
       _ -> {:error, "#{path}: String length is smaller than minLength: #{n}"}
     end
