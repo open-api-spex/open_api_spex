@@ -95,4 +95,17 @@ defmodule OpenApiSpex.Cast.Utils do
         nil
     end
   end
+
+  @doc """
+  Counts unicode characters (codepoints) of a valid utf-8 string.
+  If the string contains invalid utf-8 bytes, counts each of them as one character.
+  """
+  def char_count(string) when is_binary(string), do: do_char_count(string, 0)
+
+  defp do_char_count(<<>>, count), do: count
+  defp do_char_count(<<_c::utf8, rest::binary>>, count), do: do_char_count(rest, count + 1)
+
+  defp do_char_count(<<_c, _rest::binary>>, _count) do
+    raise ArgumentError, "invalid utf-8 byte sequence in string"
+  end
 end

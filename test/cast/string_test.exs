@@ -130,6 +130,20 @@ defmodule OpenApiSpex.CastStringTest do
       assert {:error, [%Error{reason: :max_length}]} = cast(value: :aaa, schema: schema)
     end
 
+    test "maxLength and minLength count unicode codepoints" do
+      # Exactly two characters, but one grapheme.
+      value = "👍🏽"
+
+      assert {:error, [%Error{reason: :max_length}]} =
+               cast(value: value, schema: %Schema{type: :string, maxLength: 1})
+
+      assert {:ok, ^value} = cast(value: value, schema: %Schema{type: :string, maxLength: 2})
+      assert {:ok, ^value} = cast(value: value, schema: %Schema{type: :string, minLength: 2})
+
+      assert {:error, [%Error{reason: :min_length}]} =
+               cast(value: value, schema: %Schema{type: :string, minLength: 3})
+    end
+
     test "minLength and pattern" do
       schema = %Schema{type: :string, minLength: 1, pattern: ~r/\d-\d/}
 

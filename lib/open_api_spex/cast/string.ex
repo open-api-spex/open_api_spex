@@ -142,7 +142,7 @@ defmodule OpenApiSpex.Cast.String do
          :maxLength | fields
        ])
        when is_integer(max_length) do
-    if String.length(value) > max_length do
+    if Cast.Utils.char_count(value) > max_length do
       ctx
       |> apply_error({:max_length, max_length})
       |> apply_validation(fields)
@@ -155,7 +155,7 @@ defmodule OpenApiSpex.Cast.String do
          :minLength | fields
        ])
        when is_integer(min_length) do
-    if String.length(value) < min_length do
+    if Cast.Utils.char_count(value) < min_length do
       ctx
       |> apply_error({:min_length, min_length})
       |> apply_validation(fields)
