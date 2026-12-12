@@ -240,6 +240,12 @@ defmodule OpenApiSpex.ControllerSpecs do
          or an `OpenApiSpex.Schema` struct.
       4. A optional keyword list of options. There is only one option available,
          and that is `required: boolean`.
+    - An `OpenApiSpex.RequestBody` struct
+    - A reference to a request body in the components:
+
+        ```elixir
+        request_body: %OpenApiSpex.Reference{"$ref": "#/components/requestBodies/user"}
+        ```
   - `responses` The endpoint's responses, for each HTTP status code the endpoint may respond with.
     Multiple syntaxes are supported:
     - A common syntax is a keyword list, where each key is the textual name of an HTTP status code.

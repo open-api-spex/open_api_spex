@@ -119,7 +119,9 @@ defmodule OpenApiSpex.OperationBuilder do
     Operation.request_body(description, media_type, schema)
   end
 
-  def build_request_body(%{request_body: %RequestBody{} = request_body}), do: request_body
+  def build_request_body(%{request_body: %struct{} = request_body})
+      when struct in [Reference, RequestBody],
+      do: request_body
 
   def build_request_body(%{request_body: {description, media_type, schema}}) do
     Operation.request_body(description, media_type, schema)

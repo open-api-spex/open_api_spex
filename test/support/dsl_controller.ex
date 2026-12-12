@@ -150,6 +150,17 @@ defmodule OpenApiSpexTest.DslController do
     json(conn, [])
   end
 
+  operation :create,
+    summary: "Create user",
+    request_body: %OpenApiSpex.Reference{"$ref": "#/components/requestBodies/user"},
+    responses: [
+      ok: {"User response", "application/json", UserResponse}
+    ]
+
+  def create(conn, _) do
+    json(conn, %{})
+  end
+
   operation :destroy,
     external_docs: %{
       description: "User destroy docs",
