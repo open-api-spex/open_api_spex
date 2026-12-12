@@ -3,7 +3,7 @@ defmodule OpenApiSpex.ControllerSpecsTest do
 
   import ExUnit.CaptureIO
 
-  alias OpenApiSpex.{MediaType, RequestBody, Response}
+  alias OpenApiSpex.{MediaType, Reference, RequestBody, Response}
   alias OpenApiSpexTest.DslController
   alias OpenApiSpexTest.DslControllerOperationStructs
 
@@ -43,6 +43,12 @@ defmodule OpenApiSpex.ControllerSpecsTest do
 
       assert text_media_type = request_body.content["application/text"]
       assert text_media_type.example == "text example"
+    end
+
+    test ":request_body with a reference" do
+      assert %OpenApiSpex.Operation{
+               requestBody: %Reference{"$ref": "#/components/requestBodies/user"}
+             } = DslController.open_api_operation(:create)
     end
 
     test ":responses" do
