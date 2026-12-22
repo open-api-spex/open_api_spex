@@ -34,6 +34,22 @@ defmodule OpenApiSpex.CastAllOfTest do
                "Failed to cast value as Age. Value must be castable using `allOf` schemas listed."
     end
 
+    test "allOf with a date-time schema casts to a DateTime" do
+      datetime_schema = %Schema{type: :string, format: :"date-time"}
+      schema = %Schema{allOf: [datetime_schema]}
+
+      assert {:ok, ~U[2024-01-02 22:23:00Z]} =
+               cast(value: "2024-01-02T22:23:00Z", schema: schema)
+
+      assert {:ok, ~U[2024-01-02 22:23:00Z]} =
+               cast(value: ~U[2024-01-02 22:23:00Z], schema: schema)
+    end
+
+    test "allOf with a date schema casts to a Date" do
+      schema = %Schema{allOf: [%Schema{type: :string, format: :date}]}
+      assert {:ok, ~D[2024-01-02]} = cast(value: "2024-01-02", schema: schema)
+    end
+
     test "a more sophisticated example" do
       dog = %{"bark" => "woof", "pet_type" => "Dog"}
       TestAssertions.assert_schema(dog, "Dog", OpenApiSpexTest.ApiSpec.spec())
